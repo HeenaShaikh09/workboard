@@ -3,6 +3,7 @@ import { createBoard, getBoards } from '../api/boards';
 import Sidebar from '../components/Sidebar';
 import { useAuth } from '../context/AuthContext';
 import type { Board } from '../types';
+import BoardView from '../components/BoardView';
 
 export default function BoardPage() {
   const { logout } = useAuth();
@@ -38,7 +39,7 @@ export default function BoardPage() {
       <main className="content">
         {error && <p className="error">{error}</p>}
         {loading ? <p>Loading your boards…</p>
-          : board ? <><h1>{board.name}</h1><p>Your role: {board.role}</p></>
+          : board ? <BoardView key={board.id} board={board} />
           : <p>Create your first board to get started.</p>}
       </main>
     </div>

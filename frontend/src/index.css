@@ -21,3 +21,13 @@ button:disabled { opacity:.6; cursor:wait; }
 .item.active { background:#fff; }
 .content { flex:1; min-width:0; padding:28px; }
 @media (max-width:640px) { .layout { flex-direction:column; } .sidebar { width:auto; } }
+.columns { display:flex; gap:16px; align-items:flex-start; overflow-x:auto; padding-bottom:12px; }
+.column { width:270px; flex:none; background:#fff; border:1px solid var(--border);
+  border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+.column h3 { margin:0; padding:10px; border-radius:12px; background:#FFD9CC; }
+.column:nth-child(3n+2) h3 { background:#FFEBA6; }
+.column:nth-child(3n) h3 { background:#BDEBD0; }
+.card { border:1px solid var(--border); border-radius:12px; padding:12px; overflow-wrap:anywhere; }
+.add { display:flex; gap:6px; }
+.add input { flex:1; min-width:0; }
+.draggable { cursor:grab; touch-action:none; background:#fff; }
