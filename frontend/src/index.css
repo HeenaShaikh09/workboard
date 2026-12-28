@@ -31,3 +31,8 @@ button:disabled { opacity:.6; cursor:wait; }
 .add { display:flex; gap:6px; }
 .add input { flex:1; min-width:0; }
 .draggable { cursor:grab; touch-action:none; background:#fff; }
+.members { margin-bottom:16px; }
+.members summary { cursor:pointer; font-weight:600; }
+.member { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.invite { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+select { font:inherit; color:inherit; padding:12px; border-radius:12px; border:1px solid var(--border); background:#fff; }

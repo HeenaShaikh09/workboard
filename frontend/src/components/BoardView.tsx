@@ -6,6 +6,7 @@ import { createCard, createList, getLists, moveCard } from '../api/cards';
 import type { Board, List } from '../types';
 import AddForm from './AddForm';
 import ListColumn from './ListColumn';
+import MembersPanel from './MembersPanel';
 
 export default function BoardView({ board }: { board: Board }) {
   const [lists, setLists] = useState<List[]>([]);
@@ -66,6 +67,7 @@ export default function BoardView({ board }: { board: Board }) {
   return (
     <>
       <h1>{board.name}</h1>
+        <MembersPanel boardId={board.id} isOwner={board.role === 'OWNER'} />
       <p>{canEdit ? `Your role: ${board.role}` : 'View only'}</p>
       {error && <p className="error">{error}</p>}
       {loading ? <p>Loading lists…</p> : (
