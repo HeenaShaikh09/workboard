@@ -40,4 +40,5 @@ public class BoardList {
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public Long getPosition() { return position; }
+    public Board getBoard() { return board; }
 }
