@@ -13,3 +13,11 @@ button:disabled { opacity:.6; cursor:wait; }
 .panel h1 { margin:0; }
 .error { margin:0; background:#FFD9CC; padding:10px; border-radius:10px; }
 .link { background:none; border:0; text-decoration:underline; }
+.layout { display:flex; min-height:100vh; }
+.sidebar { width:230px; flex:none; background:var(--side); padding:20px;
+  display:flex; flex-direction:column; gap:10px; }
+.sidebar form { display:flex; flex-direction:column; gap:8px; }
+.item { background:transparent; border:0; text-align:left; }
+.item.active { background:#fff; }
+.content { flex:1; min-width:0; padding:28px; }
+@media (max-width:640px) { .layout { flex-direction:column; } .sidebar { width:auto; } }
