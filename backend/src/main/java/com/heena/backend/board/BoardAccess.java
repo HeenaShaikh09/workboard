@@ -27,7 +27,16 @@ public class BoardAccess {
     public BoardMember requireEditor(Long boardId, String email) {
         BoardMember member = requireMember(boardId, email);
         if (member.getRole() == Role.VIEWER) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,"You can view this board, but only owners and members can make changes.");
+        }
+        return member;
+    }
+
+        public BoardMember requireOwner(Long boardId, String email) {
+        BoardMember member = requireMember(boardId, email);
+        if (member.getRole() != Role.OWNER) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the board owner can manage members.");
+
         }
         return member;
     }

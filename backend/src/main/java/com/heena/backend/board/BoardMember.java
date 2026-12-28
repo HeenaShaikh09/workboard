@@ -30,4 +30,6 @@ public class BoardMember {
 
     public Board getBoard() { return board; }
     public Role getRole() { return role; }
+    public Long getUserId() { return userId; }
+    public void changeRole(Role role) { this.role = role; }
 }
