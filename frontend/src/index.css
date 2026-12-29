@@ -48,3 +48,5 @@ button:disabled { opacity:.6; cursor:wait; }
   place-items:center; padding:16px; z-index:10; }
 
 @media (max-width:640px) { .layout { flex-direction:column; } .sidebar { width:auto; } }
+.summary { margin-bottom:16px; max-width:640px; }
+.summary p { white-space:pre-wrap; background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; }

@@ -8,6 +8,7 @@ import AddForm from './AddForm';
 import CardModal from './CardModal';
 import ListColumn from './ListColumn';
 import MembersPanel from './MembersPanel';
+import AiSummary from  './AiSummary';
 
 const collision: CollisionDetection = args =>
   args.active.data.current?.type === 'list'
@@ -117,6 +118,7 @@ export default function BoardView({ board }: { board: Board }) {
       <h1>{board.name}</h1>
       <p>{canEdit ? `Your role: ${board.role}` : 'View only'}</p>
       <MembersPanel boardId={board.id} isOwner={board.role === 'OWNER'} />
+       <AiSummary boardId={board.id} />
       {error && <p className="error">{error}</p>}
       {loading ? <p>Loading lists…</p> : (
         <DndContext sensors={sensors} collisionDetection={collision} onDragEnd={dragEnd}>
