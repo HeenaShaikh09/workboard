@@ -37,8 +37,9 @@ public class BoardList {
         this.position = position;
     }
 
+    public void setPosition(Long position) { this.position = position; }
+    public Board getBoard() { return board; }
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public Long getPosition() { return position; }
-    public Board getBoard() { return board; }
 }

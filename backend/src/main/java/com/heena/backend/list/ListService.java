@@ -1,10 +1,15 @@
 package com.heena.backend.list;
 
-import com.heena.backend.board.BoardAccess;
-import com.heena.backend.board.BoardMember;
+import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.heena.backend.board.BoardAccess;
+import com.heena.backend.board.BoardMember;
 
 @Service
 public class ListService {
@@ -31,6 +36,27 @@ public class ListService {
         return lists.findByBoardIdOrderByPositionAsc(boardId).stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    @Transactional
+    public void move(Long boardId, Long listId, String email, int index) {
+        access.requireEditor(boardId, email);
+        var all = new ArrayList<>(lists.findByBoardIdOrderByPositionAsc(boardId));
+        BoardList moving = all.stream().filter(l -> l.getId().equals(listId)).findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        all.remove(moving);
+        all.add(Math.min(index, all.size()), moving);
+        for (int i = 0; i < all.size(); i++) {
+            all.get(i).setPosition((i + 1) * 1000L);
+        }
+    }
+
+    @Transactional
+    public void delete(Long boardId, Long listId, String email) {
+        access.requireEditor(boardId, email);
+        lists.findById(listId)
+                .filter(l -> l.getBoard().getId().equals(boardId))
+                .ifPresent(lists::delete);
     }
 
     private ListDtos.ListResponse toResponse(BoardList l) {

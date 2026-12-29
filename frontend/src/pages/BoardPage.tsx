@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { createBoard, getBoards } from '../api/boards';
+import { createBoard, deleteBoard, getBoards } from '../api/boards';
+import BoardView from '../components/BoardView';
 import Sidebar from '../components/Sidebar';
 import { useAuth } from '../context/AuthContext';
 import type { Board } from '../types';
-import BoardView from '../components/BoardView';
 
 export default function BoardPage() {
   const { logout } = useAuth();
@@ -30,6 +30,18 @@ export default function BoardPage() {
     }
   }
 
+  async function removeBoard(id: number) {
+    if (!window.confirm('Delete this board and everything in it?')) return;
+    try {
+      await deleteBoard(id);
+      const rest = boards.filter(b => b.id !== id);
+      setBoards(rest);
+      setSelectedId(rest[0]?.id);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
   const board = boards.find(b => b.id === selectedId);
 
   return (
@@ -37,6 +49,7 @@ export default function BoardPage() {
       <Sidebar boards={boards} selectedId={selectedId} onSelect={setSelectedId}
         onCreate={add} onLogout={logout} />
       <main className="content">
+        {board?.role === 'OWNER' && <button onClick={() => removeBoard(board.id)}>Delete board</button>}
         {error && <p className="error">{error}</p>}
         {loading ? <p>Loading your boards…</p>
           : board ? <BoardView key={board.id} board={board} />
